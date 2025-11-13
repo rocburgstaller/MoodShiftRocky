@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&family=Montserrat:wght@700&display=swap');
+
+:root {
+  --dur: 700ms;
+  --shadow: 0 0 40px rgba(0,0,0,0.3);
+  --blur-bg: rgba(255,255,255,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  height: 100vh;
+  background: radial-gradient(circle at 50% 20%, #0b0b2b 0%, #000 100%);
+  color: #fff;
+  font-family: 'Poppins', sans-serif;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app {
+  position: relative;
+  width: min(900px, 90%);
+  border-radius: 24px;
+  backdrop-filter: blur(20px) saturate(160%);
+  background: var(--blur-bg);
+  box-shadow: var(--shadow);
+  padding: 2.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all var(--dur) ease;
+}
+
+/* --- FONS ANIMAT --- */
+.background {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  animation: move 20s ease-in-out infinite;
+}
+.orb1 {
+  width: 350px; height: 350px;
+  top: 10%; left: 10%;
+  background: #ff6f91;
+  animation-delay: 0s;
+}
+.orb2 {
+  width: 400px; height: 400px;
+  bottom: 10%; right: 10%;
+  background: #6fc2ff;
+  animation-delay: 5s;
+}
+.orb3 {
+  width: 250px; height: 250px;
+  top: 60%; left: 50%;
+  background: #8effa3;
+  animation-delay: 10s;
+}
+
+@keyframes move {
+  0%   { transform: translate(0,0) scale(1); }
+  25%  { transform: translate(40px, -60px) scale(1.1); }
+  50%  { transform: translate(-50px, 20px) scale(1); }
+  75%  { transform: translate(20px, 40px) scale(1.15); }
+  100% { transform: translate(0,0) scale(1); }
+}
+
+/* --- CAPÇALERA CENTRADA --- */
+.header {
+  text-align: center;
+  margin-bottom: 1rem;
+}
+
+.title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 4vw, 3rem);
+  letter-spacing: 1px;
+  margin-bottom: 0.3rem;
+}
+.title span {
+  color: #6fc2ff;
+  text-shadow: 0 0 20px #6fc2ff;
+}
+
+.author {
+  font-size: 1rem;
+  color: #aaa;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: rgba(255,255,255,0.8);
+  font-size: 1.1rem;
+}
+
+/* --- CONTINGUT PRINCIPAL --- */
+.main-card {
+  margin-top: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+.image-area {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  border-radius: 50%;
+  overflow: hidden;
+  box-shadow: 0 0 50px rgba(0,0,0,0.5);
+  transition: all var(--dur) ease;
+}
+.image-area img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  transition: opacity .6s ease, transform .6s ease;
+}
+.image-area .glow {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: 0 0 50px rgba(255,255,255,0.3);
+  pointer-events: none;
+  opacity: 0.3;
+  transition: box-shadow var(--dur) ease;
+}
+
+/* --- TEXT I BOTONS --- */
+.mood-label {
+  font-size: 1.4rem;
+  text-align: center;
+  margin-bottom: 0.8rem;
+  letter-spacing: 0.5px;
+  text-shadow: 0 0 20px rgba(255,255,255,0.2);
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+}
+.m-btn {
+  border: none;
+  border-radius: 999px;
+  padding: 0.75rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: linear-gradient(135deg,#6fc2ff,#8effa3);
+  color: #001;
+  box-shadow: 0 6px 25px rgba(0,0,0,0.3);
+  transition: all 0.3s ease;
+}
+.m-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  filter: brightness(1.1);
+}
+.m-btn.reset {
+  background: linear-gradient(135deg,#555,#999);
+  color: #fff;
+}
+
+/* --- FOOTER --- */
+footer {
+  margin-top: 2.2rem;
+  font-size: 0.9rem;
+  color: rgba(255,255,255,0.6);
+  text-align: center;
+}
+
+/* --- TEMES EMOCIONALS --- */
+.app.felic   { background: linear-gradient(135deg, rgba(255,255,200,0.08), rgba(255,180,50,0.06)); }
+.app.trist   { background: linear-gradient(135deg, rgba(180,210,255,0.08), rgba(80,150,255,0.05)); }
+.app.enfadat { background: linear-gradient(135deg, rgba(255,100,100,0.1), rgba(255,50,50,0.05)); }
+.app.relaxat { background: linear-gradient(135deg, rgba(160,255,200,0.08), rgba(100,255,180,0.06)); }
+.app.neutre  { background: linear-gradient(135deg, rgba(200,200,255,0.08), rgba(180,180,255,0.04)); }
+
+@media (max-width: 600px) {
+  .image-area { width: 200px; height: 200px; }
+  .m-btn { font-size: 0.9rem; padding: 0.6rem 1rem; }
+  .mood-label { font-size: 1.1rem; }
+}

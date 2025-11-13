@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MoodShift Rocky</title>
+  <link rel="stylesheet" href="estils.css" />
+  <link id="favicon" rel="icon" href="https://cdn-icons-png.flaticon.com/512/4319/4319100.png">
+</head>
+<body>
+  <main class="app neutre">
+    <div class="background">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+    </div>
+
+    <header class="header">
+      <h1 class="title">Mood<span>Shift</span></h1>
+      <p class="author">Creat per <strong>ROCKY</strong></p>
+      <p class="subtitle">Transforma el teu estat d’ànim amb un sol clic</p>
+    </header>
+
+    <section class="main-card">
+      <div class="image-area">
+        <img id="imatgeEstat" src="img/neutre.jpg" alt="estat actual" />
+        <div class="glow"></div>
+      </div>
+
+      <div class="controls">
+        <p id="estatText" class="mood-label">Avui em sento neutre</p>
+        <div class="buttons">
+          <button class="m-btn" data-estat="felic">😊 Feliç</button>
+          <button class="m-btn" data-estat="trist">😢 Trist</button>
+          <button class="m-btn" data-estat="enfadat">😡 Enfadat</button>
+          <button class="m-btn" data-estat="relaxat">😌 Relaxat</button>
+          <button class="m-btn reset" data-estat="neutre">🔄 Reinicia</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <small>✨ MoodShift — perquè sentir és viure ✨</small>
+    </footer>
+  </main>
+
+  <script src="yeswecan.js"></script>
+</body>
+</html>
